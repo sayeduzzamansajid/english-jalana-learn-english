@@ -61,7 +61,8 @@
             <form class="mt-4 text-center w-[90vw] max-sm:mx-auto  lg:text-left lg:w-[70%] " action="">
                 <input type="text" name="name" placeholder="Enter Your Name" class="p-3 rounded-md w-[80%] ">
                 <br>
-                <input class="p-3 rounded-md mt-3 w-[80%]" type="password" name="password" placeholder="Enter your passward...">
+                <input class="p-3 rounded-md mt-3 w-[80%]" type="password" name="password"
+                    placeholder="Enter your passward...">
                 <br>
                 <button class="btn btn-primary mt-3 w-[80%] ">Get Started</button>
                 <button></button>
@@ -74,11 +75,20 @@
     </section>
     <section>
         <h2 class="text-4xl font-bold mb-8 text-center"><span class="text-sky-400">Let's</span> Lern Vocabulary</h2>
-        <div id="level-container" class="flex justify-center flex-wrap gap-5">
+        <div id="level-container" class="flex justify-center flex-wrap gap-5 p-5">
         </div>
-        
+
     </section>
-    
+
+    <section class="flex justify-center items-center my-5">
+        <label class="input">
+            <input id="search-input" type="text" required placeholder="Search Vocabulary" />
+        </label>
+        <button id="btn-search" class="btn btn-primary">Search</button>
+    </section>
+
+
+
     <section id="spin" class="flex justify-center items-center py-10 hidden">
         <span class="loading loading-bars loading-xl"></span>
     </section>

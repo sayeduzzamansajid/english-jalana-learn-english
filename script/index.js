@@ -129,3 +129,23 @@ const manageSpinner = (status) => {
         document.getElementById("spin").classList.add("hidden")
     }
 }
+
+//search functionality
+
+document.getElementById('btn-search').addEventListener('click',()=>{
+    removeActive();
+    const searchInput = document.getElementById('search-input');
+    const search = searchInput.value.trim().toLowerCase();
+    searchInput.value ='';
+    //load all data 
+    fetch('https://openapi.programming-hero.com/api/words/all')
+    .then(res => res.json())
+    .then(data => {
+        const allWords = data.data;
+        disp(allWords)
+        const filterWord = allWords.filter(word=> word.word.toLowerCase().includes(search))
+        displayLevelWord(filterWord)
+    });
+
+
+})
