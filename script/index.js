@@ -1,5 +1,13 @@
 const disp = a => console.log(a);
 
+//speak
+function pronounceWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = "en-EN"; // English
+  window.speechSynthesis.speak(utterance);
+}
+
+
 const loadJsons = () => {
     fetch('https://openapi.programming-hero.com/api/levels/all')
         .then(res => res.json())
@@ -67,7 +75,7 @@ const displayLevelWord = (words) => {
             <div id="btn-container" class="flex justify-between items-center">
                 <button onclick="loadWordDetail(${word.id})" class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80] "><i
                         class="fa-solid fa-circle-info"></i></button>
-                <button class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80] "><i
+                <button onclick="pronounceWord('${word.word}')" class="btn bg-[#1A91FF10] hover:bg-[#1A91FF80] "><i
                         class="fa-solid fa-volume-high"></i></button>
             </div>
         </div>`
@@ -149,3 +157,5 @@ document.getElementById('btn-search').addEventListener('click',()=>{
 
 
 })
+
+
